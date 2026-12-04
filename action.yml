@@ -6,10 +6,6 @@ inputs:
     description: MSVC target architecture
     required: false
     default: x64
-  toolset:
-    description: Visual Studio toolset version
-    required: false
-    default: latest
 
 runs:
   using: composite
@@ -18,7 +14,6 @@ runs:
       uses: ilammy/msvc-dev-cmd@v1
       with:
         arch: ${{ inputs.arch }}
-        toolset: ${{ inputs.toolset }}
     - name: Verify MSVC compiler
       shell: pwsh
       run: |
