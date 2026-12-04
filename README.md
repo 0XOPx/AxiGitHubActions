@@ -15,7 +15,8 @@ steps:
 | Input | Default | Description |
 |---|---|---|
 | `arch` | `x64` | MSVC target architecture |
-| `toolset` | `latest` | Visual Studio toolset version |
+
+The action lets Visual Studio select its installed default toolset. It does not force a toolset version, which keeps it compatible with runners whose installed Visual Studio toolset version differs.
 
 ## Requirements
 
