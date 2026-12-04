@@ -1,0 +1,33 @@
+name: Axi GitHub Actions
+description: Prepare the Windows MSVC x64 build environment required by Axi native builds
+
+inputs:
+  arch:
+    description: MSVC target architecture
+    required: false
+    default: x64
+  toolset:
+    description: Visual Studio toolset version
+    required: false
+    default: latest
+
+runs:
+  using: composite
+  steps:
+    - name: Configure MSVC developer environment
+      uses: ilammy/msvc-dev-cmd@v1
+      with:
+        arch: ${{ inputs.arch }}
+        toolset: ${{ inputs.toolset }}
+    - name: Verify MSVC compiler
+      shell: pwsh
+      run: |
+        $Compiler = Get-Command cl.exe -ErrorAction SilentlyContinue
+        if (-not $Compiler) {
+            throw "MSVC cl.exe was not found after configuring the developer environment."
+        }
+        Write-Host "MSVC compiler: $($Compiler.Source)"
+        cl.exe
+        if ($LASTEXITCODE -ne 0 -and $LASTEXITCODE -ne 2) {
+            throw "MSVC compiler verification failed with exit code $LASTEXITCODE."
+        }
